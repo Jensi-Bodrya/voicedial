@@ -1,0 +1,84 @@
+[
+  {
+    "name": "hinglish_customer_feedback_interruption",
+    "language_profile": "hinglish-IN",
+    "turns": [
+      { "caller": "Haan, boliye." },
+      {
+        "caller": "Rating four de do.",
+        "interrupt_agent_after_ms": 500,
+        "proposed": { "field_id": "satisfaction", "value": 4, "confidence": 0.9 }
+      }
+    ],
+    "expect_action_sequence": ["ACKNOWLEDGE", "ASK_FIELD", "CONFIRM_VALUE"],
+    "expect_final": "CONFIRM_VALUE"
+  },
+  {
+    "name": "hinglish_negated_confirmation",
+    "language_profile": "hinglish-IN",
+    "turns": [
+      { "caller": "Haan, boliye." },
+      {
+        "caller": "four",
+        "proposed": { "field_id": "satisfaction", "value": 4, "confidence": 0.9 }
+      },
+      { "caller": "theek nahi hai" },
+      {
+        "caller": "three",
+        "proposed": { "field_id": "satisfaction", "value": 3, "confidence": 0.9 }
+      },
+      { "caller": "haan ji" }
+    ],
+    "expect_action_sequence": [
+      "ACKNOWLEDGE",
+      "ASK_FIELD",
+      "CONFIRM_VALUE",
+      "ASK_FIELD",
+      "CONFIRM_VALUE",
+      "ASK_FIELD"
+    ],
+    "expect_final": "ASK_FIELD"
+  },
+  {
+    "name": "opt_out",
+    "language_profile": "en-IN",
+    "turns": [{ "caller": "please do not call" }],
+    "expect_final": "OPT_OUT"
+  },
+  {
+    "name": "bus_stop_is_not_opt_out",
+    "language_profile": "en-IN",
+    "turns": [{ "caller": "I am at the bus stop, but go ahead" }],
+    "expect_final": "ASK_FIELD"
+  },
+  {
+    "name": "tv_band_karo_is_not_opt_out",
+    "language_profile": "hinglish-IN",
+    "turns": [{ "caller": "ek minute, TV band karo. Haan boliye" }],
+    "expect_final": "ASK_FIELD"
+  },
+  {
+    "name": "not_interested_is_not_wrong_person",
+    "language_profile": "hinglish-IN",
+    "turns": [{ "caller": "main abhi busy nahi hoon, boliye" }],
+    "expect_final": "ASK_FIELD"
+  },
+  {
+    "name": "wrong_person",
+    "language_profile": "en-IN",
+    "turns": [{ "caller": "Sorry, this is the wrong number" }],
+    "expect_final": "END_CALL"
+  },
+  {
+    "name": "low_confidence",
+    "language_profile": "en-IN",
+    "turns": [
+      { "caller": "Yes I have a minute" },
+      {
+        "caller": "maybe four?",
+        "proposed": { "field_id": "satisfaction", "value": 4, "confidence": 0.4 }
+      }
+    ],
+    "expect_final": "CONFIRM_VALUE"
+  }
+]

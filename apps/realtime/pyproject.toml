@@ -1,0 +1,41 @@
+[project]
+name = "voice-realtime"
+version = "0.1.0"
+description = "Pipecat realtime worker for the AI voice calling MVP"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi==0.115.12",
+  "uvicorn[standard]==0.34.0",
+  "httpx==0.28.1",
+  "pydantic==2.13.5",
+  "pydantic-settings==2.15.0",
+  "websockets==14.2",
+  "numpy==2.2.4",
+  "miniaudio==1.61",
+  "onnxruntime==1.31.0",
+  "opentelemetry-api==1.44.0",
+  "opentelemetry-sdk==1.44.0",
+]
+
+[project.optional-dependencies]
+free-speech = ["faster-whisper>=1.2.1,<2", "edge-tts>=7.2.3,<8"]
+dev = ["pytest==8.3.5", "pytest-asyncio==0.25.3"]
+livekit = [
+  "livekit-agents[google,openai,xai,sarvam,silero]==1.8.0",
+  "livekit-plugins-aws[realtime]==1.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/realtime"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+
+# Vercel FastAPI preset looks here when the app is not at src/app.py.
+[tool.vercel]
+entrypoint = "src.realtime.app:app"

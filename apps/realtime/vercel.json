@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "sh prepare-vercel.sh",
+  "functions": {
+    "src/realtime/app.py": {
+      "includeFiles": "models/**",
+      "excludeFiles": "{tests/**,examples/**,.pytest_cache/**}",
+      "maxDuration": 300
+    }
+  }
+}
+

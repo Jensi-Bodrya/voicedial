@@ -1,0 +1,337 @@
+.finance {
+  --finance-receipts: #75c4ab;
+  --finance-costs: #e6a78c;
+  font-variant-numeric: tabular-nums;
+}
+
+:global(html[data-theme='light']) .finance {
+  --finance-receipts: #297562;
+  --finance-costs: #ae5a36;
+}
+
+.heading {
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.controls button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+
+.controls button[aria-pressed='true'] {
+  color: var(--white);
+  background: var(--hover);
+}
+
+.period {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  margin-bottom: 16px;
+}
+
+.section {
+  margin-bottom: 16px;
+}
+
+.section h2 {
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+}
+
+.sectionHeading p {
+  max-width: 72ch;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(10rem, 1fr);
+  gap: 26px;
+}
+
+.tableScroller,
+.chartScroller {
+  overflow-x: auto;
+}
+
+.finance table {
+  width: 100%;
+  display: table;
+  white-space: normal;
+}
+
+.finance th {
+  text-align: start;
+}
+
+.finance :is(td, th):last-child {
+  text-align: end;
+}
+
+.summary :is(td, th):not(:first-child) {
+  text-align: end;
+}
+
+.finance tbody th {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.net {
+  font-weight: 700;
+  background: var(--raised);
+}
+
+.creditSummary {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  margin: 0;
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--line);
+}
+
+.creditSummary dt,
+.secondaryText {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.creditSummary dd {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.chartHeading,
+.chartControls,
+.legend,
+.unitCost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.chartHeading {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.chartHeading h2 {
+  margin: 0;
+}
+
+.chartControls select,
+.fx input {
+  width: auto;
+  margin: 0;
+}
+
+.fx {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fx input {
+  max-width: 9rem;
+}
+
+.unitCost {
+  color: var(--muted);
+  gap: 6px 12px;
+  font-size: var(--text-sm);
+}
+
+.unitCost strong {
+  color: var(--white);
+}
+
+.legend {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  margin-bottom: 12px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.receipts {
+  background: var(--finance-receipts);
+}
+
+.costs {
+  background: var(--finance-costs);
+}
+
+.chart {
+  --plot-height: 140px;
+  position: relative;
+  padding-inline-end: 6.5rem;
+  margin: 10px 0 28px;
+  min-width: calc(var(--buckets) * 40px + 104px);
+}
+
+.chartGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--buckets), minmax(0, 1fr));
+  height: var(--plot-height);
+  border-block-start: 1px solid var(--line);
+}
+
+.chartGrid::after {
+  content: '';
+  position: absolute;
+  inset: var(--baseline) 0 auto;
+  border-top: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+
+.bucket {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.barSlot {
+  position: relative;
+  width: min(30%, 22px);
+}
+
+.barSlot i {
+  position: absolute;
+  inset-inline: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.bucket span,
+.axisTop,
+.axisBottom {
+  position: absolute;
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.bucket span {
+  top: calc(100% + 5px);
+}
+
+.axisTop,
+.axisBottom {
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.axisTop {
+  top: 0;
+}
+.axisBottom {
+  top: var(--plot-height);
+}
+
+.chartData,
+.method {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.finance summary {
+  cursor: pointer;
+}
+
+.method {
+  max-width: 80ch;
+}
+
+.method p {
+  margin: 8px 0;
+}
+
+.secondaryText {
+  display: block;
+  font-weight: 400;
+}
+
+.expenseForm fieldset {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+  padding: 12px 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.expenseForm label {
+  margin: 0;
+  min-width: 0;
+}
+
+.expenseForm :is(input, select) {
+  margin: 4px 0 0;
+}
+
+.expenseDescription {
+  grid-column: span 3;
+}
+
+.section caption {
+  padding-top: 16px;
+  text-align: start;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 780px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .creditSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    padding: 14px 0 0;
+  }
+  .expenseForm fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expenseDescription {
+    grid-column: 1 / -1;
+  }
+  .expenseForm button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

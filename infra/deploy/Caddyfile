@@ -1,0 +1,7 @@
+{$API_DOMAIN} {
+	reverse_proxy api:3001
+}
+
+{$REALTIME_DOMAIN} {
+	reverse_proxy realtime:8088
+}

@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: voice
+      POSTGRES_PASSWORD: voice
+      POSTGRES_DB: voice
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voice"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: minio/minio:RELEASE.2025-02-18T16-25-55Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio12345
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otel-collector.yaml"]
+    volumes:
+      - ./otel-collector.yaml:/etc/otel-collector.yaml:ro
+    ports:
+      - "4318:4318"
+    profiles: ["otel"]
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.api
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgres://voice:voice@postgres:5432/voice
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.api
+    command: ["pnpm", "--filter", "@voice/worker", "start"]
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgres://voice:voice@postgres:5432/voice
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  realtime:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.realtime
+    env_file: ../.env
+    environment:
+      FEATURE_VOICESTUDIO_LIVE: "true"
+      VOICESTUDIO_BASE_URL: http://voicestudio:3900
+    ports:
+      - "8088:8088"
+
+  livekit-agent:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.livekit
+    env_file: ../.env
+    profiles: ["livekit"]
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.web
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:3001
+      API_BASE_URL: http://api:3001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  voicestudio:
+    image: ghcr.io/debpalash/voicestudio:0.9.0
+    profiles: ["voicestudio"]
+    environment:
+      OMNIVOICE_API_KEY: ${VOICESTUDIO_API_KEY:-dev}
+    ports:
+      - "127.0.0.1:3900:3900"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:3900/health')\""]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-data:
+  minio-data:

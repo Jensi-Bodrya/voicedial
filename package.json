@@ -1,0 +1,28 @@
+{
+  "name": "ai-voice-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @voice/api --filter @voice/web --filter @voice/worker --filter @voice/realtime dev",
+    "build": "pnpm -r --filter \"./packages/**\" build && pnpm -r --filter \"./apps/**\" build",
+    "test": "pnpm -r --filter \"./packages/**\" test && pnpm --filter @voice/api test && pnpm --filter @voice/worker test",
+    "test:all": "pnpm test && PYTHONPATH=apps/realtime/src python3 -m pytest -q apps/realtime/tests && python3 scripts/run-conversation-evals.py",
+    "test:evals": "python3 scripts/run-conversation-evals.py",
+    "test:e2e": "pnpm --filter @voice/web test:e2e",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @voice/database generate",
+    "db:migrate": "pnpm --filter @voice/database migrate",
+    "seed": "pnpm --filter @voice/database seed",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

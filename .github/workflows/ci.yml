@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: voice
+          POSTGRES_PASSWORD: voice
+          POSTGRES_DB: voice
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U voice"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://voice:voice@localhost:5432/voice
+      TEST_DATABASE_URL: postgres://voice:voice@localhost:5432/voice
+      AUTH_SECRET: ci-auth-secret-change-me-please
+      ENCRYPTION_MASTER_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      PHONE_HMAC_KEY: ci-phone-hmac-key-change-me
+      INTERNAL_SERVICE_TOKEN: ci-internal-token-change-me
+      TELEPHONY_PROVIDER: fake
+      LLM_PROVIDER: fake
+      SPEECH_PROVIDER: fake
+      TTS_PROVIDER: fake
+      ALLOW_FAKE_PROVIDERS: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pnpm install
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pip install "./apps/realtime[dev]"
+      - run: pip install --no-deps silero-vad==6.2.1 pyrnnoise==0.4.3
+      - run: PYTHONPATH=apps/realtime/src python3 -m pytest -q apps/realtime/tests
+        working-directory: .
+      - run: python3 scripts/run-conversation-evals.py
+
+  deploy:
+    needs: test
+    # DEPLOY_ENABLED stays unset until /opt/voice/.env exists on the VPS.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency: production
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/Dockerfile.api
+          push: true
+          tags: ghcr.io/kaushal-205/voice-api:latest,ghcr.io/kaushal-205/voice-api:${{ github.sha }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/Dockerfile.realtime
+          push: true
+          tags: ghcr.io/kaushal-205/voice-realtime:latest,ghcr.io/kaushal-205/voice-realtime:${{ github.sha }}
+      - name: Deploy to VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          scp -i ~/.ssh/deploy -P 2202 infra/deploy/compose.yml infra/deploy/Caddyfile "deploy@$VPS_HOST:/opt/voice/"
+          # The job token expires with this run, so no registry credential stays on the VPS.
+          printf '%s' "$GHCR_TOKEN" | ssh -i ~/.ssh/deploy -p 2202 "deploy@$VPS_HOST" "
+            set -e
+            docker login ghcr.io -u '$GHCR_USER' --password-stdin
+            cd /opt/voice
+            docker compose -f compose.yml pull
+            docker logout ghcr.io
+            docker compose -f compose.yml up -d --remove-orphans
+            docker image prune -f
+          "

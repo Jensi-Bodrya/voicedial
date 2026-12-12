@@ -1,0 +1,39 @@
+# Production stack for the VPS. The frontend runs on Vercel and Postgres on Neon.
+# Lives in /opt/voice next to the server-only .env. Only Caddy publishes ports.
+x-app: &app
+  env_file: .env
+  restart: always
+
+services:
+  api:
+    <<: *app
+    image: ghcr.io/kaushal-205/voice-api:latest
+    environment:
+      ENABLE_CAMPAIGN_HEARTBEAT: "true"
+
+  worker:
+    <<: *app
+    image: ghcr.io/kaushal-205/voice-api:latest
+    command: ["pnpm", "--filter", "@voice/worker", "start"]
+
+  realtime:
+    <<: *app
+    image: ghcr.io/kaushal-205/voice-realtime:latest
+
+  caddy:
+    image: caddy:2
+    restart: always
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN in .env}
+      REALTIME_DOMAIN: ${REALTIME_DOMAIN:?set REALTIME_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { SignIn } from '@clerk/nextjs';
 import { api } from '../../lib/api';
-import { VanidialBrand } from '../components/brand';
+import { VoiceDialBrand } from '../components/brand';
 import { ThemeToggle } from '../components/theme-toggle';
 import { VoiceOrb } from '../components/voice-orb';
 
@@ -19,7 +19,7 @@ export default function LoginPage() {
       await api('/api/v1/auth/login', { method: 'POST', body: JSON.stringify(data) });
       window.location.href = '/app';
     } catch {
-      setError('Those credentials did not match a Vanidial account.');
+      setError('Those credentials did not match a VoiceDial account.');
       setBusy(false);
     }
   }
@@ -28,7 +28,7 @@ export default function LoginPage() {
     <main className="auth-page">
       <section className="auth-visual">
         <div className="auth-visual-copy">
-          <VanidialBrand />
+          <VoiceDialBrand />
         </div>
         <figure className="auth-animation">
           <VoiceOrb />
@@ -40,11 +40,11 @@ export default function LoginPage() {
           <ThemeToggle />
         </div>
         <div className="auth-inner">
-          <VanidialBrand compact />
+          <VoiceDialBrand compact />
           <h1>Console login</h1>
           <p>
             {clerkEnabled
-              ? 'Sign in securely to your Vanidial workspace.'
+              ? 'Sign in securely to your VoiceDial workspace.'
               : 'Use your organisation credentials.'}
           </p>
           <>

@@ -10,7 +10,7 @@ const RATES = [
 const PACKS = [300, 1000, 2500, 5000];
 
 const FAQ = [
-  ['What is a credit?', 'Credits pay for everything in Vanidial. One credit is ₹1 in India or $0.01 in the US and Canada.'],
+  ['What is a credit?', 'Credits pay for everything in VoiceDial. One credit is ₹1 in India or $0.01 in the US and Canada.'],
   ['Do credits expire?', 'No. Credits stay in your balance while your workspace is open.'],
   ['Is there a monthly fee?', 'No. You pay only for the credits you buy, from 300 credits at a time.'],
   ['What happens when I run out?', 'Running campaigns pause and continue as soon as you add credits. Before each call we hold enough for the longest call and return the rest.'],

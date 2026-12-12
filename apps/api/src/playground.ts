@@ -69,7 +69,7 @@ export async function ensurePlaygroundOpenAgent(db: Db): Promise<PlaygroundAgent
     .insert(organisation)
     .values({
       id: PLAYGROUND_ORG_ID,
-      name: 'Vanidial Playground',
+      name: 'VoiceDial Playground',
       industry: 'playground',
       timezone: 'Asia/Kolkata',
       country: 'IN',
@@ -86,7 +86,7 @@ export async function ensurePlaygroundOpenAgent(db: Db): Promise<PlaygroundAgent
       templateKey: tmpl.key,
       status: 'TESTED',
       currentDraftJson: {
-        identity: 'Vanidial voice',
+        identity: 'VoiceDial voice',
         goal: tmpl.defaultGoal,
         maxDurationSeconds: tmpl.defaultGoal.max_duration_seconds,
         languages: ['en-IN', 'hi-IN', 'hinglish-IN'],

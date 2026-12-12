@@ -98,7 +98,7 @@ export async function readAgentMarkdown(file: File): Promise<AgentConfiguration>
     );
   }
   if (data.formatVersion !== undefined && data.formatVersion !== 1) {
-    throw new AgentFileError('This agent file comes from a newer version of Vanidial. Export the agent again from this workspace.');
+    throw new AgentFileError('This agent file comes from a newer version of VoiceDial. Export the agent again from this workspace.');
   }
   const name = typeof data.name === 'string' ? data.name.trim() : '';
   if (!name || name.length > 160)

@@ -62,7 +62,7 @@ export default function MarketingHome() {
               <h1>AI voice agents for outbound campaigns.</h1>
               <p className="hero-lede">
                 Handle cold calling, marketing outreach, and discovery conversations with
-                Vanidial. Built for teams reaching prospects across the US, Canada, and India.
+                VoiceDial. Built for teams reaching prospects across the US, Canada, and India.
               </p>
               <div className="hero-actions">
                 <Link className="btn" href="/request-pilot">
@@ -103,7 +103,7 @@ export default function MarketingHome() {
               <div>
                 <h2>Give every campaign a clear purpose.</h2>
                 <p className="section-copy">
-                  From the first introduction to deeper discovery, Vanidial helps your team
+                  From the first introduction to deeper discovery, VoiceDial helps your team
                   understand who is interested and what to do next.
                 </p>
               </div>

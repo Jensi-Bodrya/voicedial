@@ -8,7 +8,7 @@ import { BotAvatar, type Message } from './assistant-widget';
 
 const QUICK_REPLIES = ASSISTANT_FAQ.map((faq) => faq.question);
 const WELCOME =
-  'Hi! I’m the Vanidial assistant. Ask me how to do anything here: agents, contacts, numbers, credits or campaigns. Pick a question below or type your own.';
+  'Hi! I’m the VoiceDial assistant. Ask me how to do anything here: agents, contacts, numbers, credits or campaigns. Pick a question below or type your own.';
 const clock = (at: number) => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
 /** The assistant's conversation; loaded the first time the assistant opens on its chat. */

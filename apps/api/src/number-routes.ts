@@ -167,7 +167,7 @@ export function registerNumberRoutes(
     if (!query.success)
       return reply.code(400).send({ error: 'Enter digits only for the number prefix.' });
     const { country, pattern } = query.data;
-    // Platform pool first: numbers the Vanidial team already owns and has connected.
+    // Platform pool first: numbers the VoiceDial team already owns and has connected.
     const pool = await db
       .select()
       .from(numberPool)

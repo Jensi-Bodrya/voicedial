@@ -89,7 +89,7 @@ export function registerCallerIdsRoutes(app: RouteContext['app'], ctx: RouteCont
       mustAuth(req as FastifyRequest & { auth?: Auth });
       return reply.code(410).send({
         error:
-          'Calling numbers are provided by Vanidial. Choose one from the available numbers in Numbers & credits.',
+          'Calling numbers are provided by VoiceDial. Choose one from the available numbers in Numbers & credits.',
       });
     });
 }

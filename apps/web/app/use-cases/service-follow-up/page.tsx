@@ -4,7 +4,7 @@ export default function Page() {
   return (
     <MarketingPage
       title="Confirm resolution without losing the customer’s words."
-      intro="Use the same governed Vanidial call path to confirm whether a service issue was resolved, collect satisfaction, and record a callback request."
+      intro="Use the same governed VoiceDial call path to confirm whether a service issue was resolved, collect satisfaction, and record a callback request."
     >
       <ul className="plain-list">
         <li>

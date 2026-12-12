@@ -8,7 +8,7 @@ export default function SignUpPage() {
     <main className="auth-page">
       <section className="auth-panel">
         <div className="auth-inner">
-          <h1>Create your Vanidial account</h1>
+          <h1>Create your VoiceDial account</h1>
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
             <SignUp routing="hash" signInUrl="/login" forceRedirectUrl="/app" />
           ) : (

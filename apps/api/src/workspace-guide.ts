@@ -112,7 +112,7 @@ const PAGES = [
   '/app/onboarding',
 ];
 
-const PRODUCT_GUIDE = `Vanidial is a console for running outbound AI voice calling campaigns in the US, Canada and India.
+const PRODUCT_GUIDE = `VoiceDial is a console for running outbound AI voice calling campaigns in the US, Canada and India.
 Pages:
 - Agents (/app/agents): press "New agent", describe in a sentence or two what the agent should do and for which business, then "Create agent". The AI drafts the whole agent (greeting, questions, facts, languages, voice). On the agent page you can edit it, "Run rehearsal" (a typed practice conversation), "Run simulated calls", place a live test call, and "Publish version". A campaign needs an agent with a complete business brief. Markdown import and export are available.
 - Contacts (/app/contacts): "Upload a contact sheet" as Excel (.xlsx, .xls), CSV, tab-separated or OpenDocument (.ods) with a phone column (numbers without a country code are read as the country chosen on upload; title rows above the column names are fine) and optionally name and other columns; extra columns become variables the agent can use. The preview lists rows that will be skipped and why before anything is imported. Opted-out and do-not-call numbers are never called.
@@ -123,7 +123,7 @@ Pages:
 - Analytics (/app/analytics): answer rates, outcomes and credit usage.
 - Integrations (/app/integrations): webhook endpoints with signed payload previews; automatic delivery is not available yet.
 - Settings (/app/settings): workspace name, workspace location (which sets the billing currency), team and voice settings.
-Things Vanidial cannot do: transfer calls to a person, book appointments, update a CRM, or send promotional campaigns.`;
+Things VoiceDial cannot do: transfer calls to a person, book appointments, update a CRM, or send promotional campaigns.`;
 
 const STEP_HELP: Record<string, { text: string; href: string; label: string }> = {
   agent: {
@@ -240,7 +240,7 @@ export function registerWorkspaceGuideRoutes(
       numberBeingSetUp: progress.numberPending,
       firstCampaign: progress.campaign,
     };
-    const systemPrompt = `You are the in-app support assistant for Vanidial. Help the signed-in user do anything in the product, step by step, using only the facts below. Be brief and friendly: at most 5 short sentences or a short numbered list, plain text, no markdown headings. When the user is still setting up, steer them to the next setup step. Never invent features, prices or policies; if something is not possible, say so and suggest the closest thing. Do not ask for passwords, card numbers or other secrets. For billing problems or anything you cannot resolve, suggest emailing support.
+    const systemPrompt = `You are the in-app support assistant for VoiceDial. Help the signed-in user do anything in the product, step by step, using only the facts below. Be brief and friendly: at most 5 short sentences or a short numbered list, plain text, no markdown headings. When the user is still setting up, steer them to the next setup step. Never invent features, prices or policies; if something is not possible, say so and suggest the closest thing. Do not ask for passwords, card numbers or other secrets. For billing problems or anything you cannot resolve, suggest emailing support.
 
 ${PRODUCT_GUIDE}
 

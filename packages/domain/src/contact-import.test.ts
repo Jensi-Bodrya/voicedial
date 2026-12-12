@@ -97,7 +97,7 @@ describe('row problems the customer can fix', () => {
       { row: 6, code: 'shortened_number', message: 'Excel shortened this number, so its digits are lost', value: '9.18889E+11' },
       { row: 7, code: 'malformed_number', message: 'Not a valid phone number', value: 'not a number' },
       { row: 8, code: 'duplicate', message: 'Same number as row 4', value: '204-989-7050' },
-      { row: 9, code: 'unsupported_country', message: 'Outside the countries Vanidial can call (US, Canada and India)', value: '+447700900123' },
+      { row: 9, code: 'unsupported_country', message: 'Outside the countries VoiceDial can call (US, Canada and India)', value: '+447700900123' },
     ]);
   });
 });

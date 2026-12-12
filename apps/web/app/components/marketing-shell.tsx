@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { VanidialBrand } from './brand';
+import { VoiceDialBrand } from './brand';
 import { MarketingNavLinks } from './marketing-nav-links';
 import { ThemeToggle } from './theme-toggle';
 
@@ -7,7 +7,7 @@ export function MarketingHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <VanidialBrand />
+        <VoiceDialBrand />
         <nav className="desktop-nav" aria-label="Main navigation">
           <MarketingNavLinks />
         </nav>
@@ -41,7 +41,7 @@ export function MarketingFooter() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <VanidialBrand compact />
+          <VoiceDialBrand compact />
           <p>AI-powered outbound campaigns for the US, Canada, and India.</p>
         </div>
         <div className="footer-links">

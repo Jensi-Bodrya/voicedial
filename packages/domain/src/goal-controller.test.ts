@@ -214,7 +214,7 @@ describe('goal controller', () => {
 describe('opening to a known contact', () => {
   const schema = {
     ...OPEN_CONVERSATION_GOAL,
-    agent_context: { businessName: 'Vanidial' },
+    agent_context: { businessName: 'VoiceDial' },
   } as unknown as typeof OPEN_CONVERSATION_GOAL;
   const initial = () =>
     createInitialDialogueState({
@@ -232,11 +232,11 @@ describe('opening to a known contact', () => {
     const opened = decideTurn({ schema, state: initial(), greeting });
     expect(opened.decision.speech_text).toBe(greeting);
     expect(opened.state.policyState).toBe('ACTIVE');
-    expect(pendingDisclosure(schema, opened.state)).toMatch(/AI assistant for Vanidial/);
+    expect(pendingDisclosure(schema, opened.state)).toMatch(/AI assistant for VoiceDial/);
 
     const proposed = { speech_text: 'I am calling about your order.', action: 'CLARIFY' as const, proposed_field_updates: [] };
     const reply = decideTurn({ schema, state: opened.state, callerText: 'Yes', proposed });
-    expect(reply.decision.speech_text).toMatch(/^I am an AI assistant for Vanidial\..*I am calling about your order\.$/);
+    expect(reply.decision.speech_text).toMatch(/^I am an AI assistant for VoiceDial\..*I am calling about your order\.$/);
     expect(reply.state.disclosurePending).toBe(false);
 
     const later = decideTurn({ schema, state: reply.state, callerText: 'Okay', proposed });

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Vanidial
+# VoiceDial
 
 ### Voice conversations that turn outreach into useful answers.
 
@@ -19,11 +19,11 @@ Build an AI voice agent, shape a campaign around a real goal, and review what pe
 
 ## The workspace
 
-Vanidial is a voice outreach platform for designing, running, and learning from outbound conversations. The workspace brings campaign setup and day-to-day operations together, so teams can move from an agent idea to reviewed call evidence in a clear flow.
+VoiceDial is a voice outreach platform for designing, running, and learning from outbound conversations. The workspace brings campaign setup and day-to-day operations together, so teams can move from an agent idea to reviewed call evidence in a clear flow.
 
 <div align="center">
-  <img src="docs/assets/vanidial-homepage.png" alt="Vanidial product homepage, with campaign navigation, a voice preview, and links to the playground and pilot setup" width="100%">
-  <sub>Vanidial's product interface · voice preview and campaign entry points</sub>
+  <img src="docs/assets/voicedial-homepage.png" alt="VoiceDial product homepage, with campaign navigation, a voice preview, and links to the playground and pilot setup" width="100%">
+  <sub>VoiceDial's product interface · voice preview and campaign entry points</sub>
 </div>
 
 ## From idea to insight
@@ -44,7 +44,7 @@ Vanidial is a voice outreach platform for designing, running, and learning from 
 
 ## Built for real conversations
 
-Vanidial combines a deterministic conversation controller with typed language-model actions, streaming speech generation, and realtime speech recognition. The realtime service handles caller audio and turn boundaries, including interruptions. A provider adapter layer connects the application to supported telephony and speech services, while PostgreSQL stores workspace, campaign, and audit data and S3-compatible storage holds call evidence.
+VoiceDial combines a deterministic conversation controller with typed language-model actions, streaming speech generation, and realtime speech recognition. The realtime service handles caller audio and turn boundaries, including interruptions. A provider adapter layer connects the application to supported telephony and speech services, while PostgreSQL stores workspace, campaign, and audit data and S3-compatible storage holds call evidence.
 
 The system is organized as a pnpm workspace with a Next.js web app, Fastify API, background worker, Python realtime service, and shared packages for domain logic, contracts, authentication, analysis, persistence, and observability.
 

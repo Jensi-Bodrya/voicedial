@@ -4,7 +4,7 @@ export default function Page() {
   return (
     <MarketingPage
       title="Permission is part of the call path."
-      intro="Vanidial keeps AI disclosure on, honours opt-outs, and calls contacts in their local hours."
+      intro="VoiceDial keeps AI disclosure on, honours opt-outs, and calls contacts in their local hours."
     >
       <div className="content-grid">
         <article className="content-block">

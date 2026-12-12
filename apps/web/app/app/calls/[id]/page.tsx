@@ -58,7 +58,7 @@ export default function CallDetail() {
         </div>
         <div className="record-row">
           <span>Calling service</span>
-          <span>Vanidial voice</span>
+          <span>VoiceDial voice</span>
         </div>
         <div className="record-row">
           <span>Agent version</span>

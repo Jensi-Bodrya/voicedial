@@ -115,7 +115,7 @@ async function main() {
     name: 'Open conversation',
     templateKey: 'open_conversation',
     status: 'DRAFT',
-    currentDraftJson: { goal: openGoal, identity: 'Vanidial voice' },
+    currentDraftJson: { goal: openGoal, identity: 'VoiceDial voice' },
   }).onConflictDoNothing();
 
   await db.insert(s.agentVersion).values({

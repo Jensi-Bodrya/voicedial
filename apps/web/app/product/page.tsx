@@ -4,7 +4,7 @@ export default function ProductPage() {
   return (
     <MarketingPage
       title="From live speech to a reviewed call record."
-      intro="Vanidial connects campaign controls, the live conversation, and the final call record with transcript evidence and review history."
+      intro="VoiceDial connects campaign controls, the live conversation, and the final call record with transcript evidence and review history."
     >
       <div className="content-grid">
         <article className="content-block">

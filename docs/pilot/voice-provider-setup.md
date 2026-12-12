@@ -41,7 +41,7 @@ the API uses `REALTIME_PUBLIC_WSS_URL` and replaces any existing provider path.
 
 In Plivo **Voice → Applications → Create Application**, use:
 
-- Application Name: `Vanidial-India`.
+- Application Name: `VoiceDial-India`.
 - Answer URL, **POST**: `https://www.vanidial.com/api/v1/webhooks/plivo/answer`.
 - Hangup URL, **POST**: `https://www.vanidial.com/api/v1/webhooks/plivo/hangup`.
 - Fallback Answer URL, **POST**: `https://www.vanidial.com/api/v1/webhooks/plivo/fallback`.
@@ -50,7 +50,7 @@ In Plivo **Voice → Applications → Create Application**, use:
   using the main account's credentials.
 
 Save, then **Numbers → Active Numbers → select your Indian number → assign
-Vanidial-India**. In Vanidial **Settings**, save that number as the Plivo caller ID.
+VoiceDial-India**. In VoiceDial **Settings**, save that number as the Plivo caller ID.
 For inbound conversations, set `PLIVO_INBOUND_AGENT_ID` and save the number in
 that agent's workspace. Unmapped inbound calls receive an unavailable message
 and hang up. Incoming webhook retries reuse the same call and session.
@@ -104,7 +104,7 @@ conversation, transcription, and interruption.
 
 In the Telnyx **Create Voice API application** form:
 
-1. Name: `Vanidial`.
+1. Name: `VoiceDial`.
 2. Webhook URL: `https://www.vanidial.com/api/v1/webhooks/telnyx`
    (or `https://<your-api-host>/api/v1/webhooks/telnyx` for another deployment).
 3. Webhook API Version: **API v2**. Leave the failover URL empty unless you

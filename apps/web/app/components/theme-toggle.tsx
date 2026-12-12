@@ -16,7 +16,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
     const next = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     document.documentElement.style.colorScheme = next;
-    window.localStorage.setItem('vanidial-theme', next);
+    window.localStorage.setItem('voicedial-theme', next);
     setTheme(next);
   }
 

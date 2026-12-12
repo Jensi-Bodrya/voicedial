@@ -122,7 +122,7 @@ describe('contact list management', () => {
       payload: { phone: '442071838750' },
     });
     expect(bad.statusCode).toBe(400);
-    expect(bad.json().error).toBe('+442071838750 is outside the countries Vanidial can call (US, Canada and India).');
+    expect(bad.json().error).toBe('+442071838750 is outside the countries VoiceDial can call (US, Canada and India).');
 
     const moved = await ctx.app.inject({
       method: 'PATCH',

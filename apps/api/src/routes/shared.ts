@@ -29,7 +29,7 @@ export function contactPhoneProblem(raw: string, phone: string | null): string |
   if (!phone)
     return 'Enter a full phone number: 10 digits, or the number with its country code, such as +1 204 555 0100.';
   if (!isCallableNumber(phone))
-    return `${phone} is outside the countries Vanidial can call (US, Canada and India).`;
+    return `${phone} is outside the countries VoiceDial can call (US, Canada and India).`;
   return null;
 }
 export const phoneLane = (phone: string) => (phone.startsWith('+91') ? 'IN' : 'US_CA');

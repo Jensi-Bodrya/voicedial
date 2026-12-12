@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
-export function VanidialMark({ size = 28 }: { size?: number }) {
+export function VoiceDialMark({ size = 28 }: { size?: number }) {
   return (
-    <span className="vanidial-mark" style={{ width: size, height: size }} aria-hidden="true">
+    <span className="voicedial-mark" style={{ width: size, height: size }} aria-hidden="true">
       <svg viewBox="0 0 32 32" fill="none">
         <circle cx="16" cy="16" r="2.25" fill="currentColor" />
         <path
@@ -36,11 +36,11 @@ export function VanidialMark({ size = 28 }: { size?: number }) {
   );
 }
 
-export function VanidialBrand({ compact = false }: { compact?: boolean }) {
+export function VoiceDialBrand({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="brand" aria-label="Vanidial home">
-      <VanidialMark size={compact ? 25 : 30} />
-      <span>Vanidial</span>
+    <Link href="/" className="brand" aria-label="VoiceDial home">
+      <VoiceDialMark size={compact ? 25 : 30} />
+      <span>VoiceDial</span>
     </Link>
   );
 }

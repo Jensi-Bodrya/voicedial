@@ -32,7 +32,7 @@ linked to another Clerk user cannot be reassigned. Changing Clerk instances
 therefore requires an explicit account-mapping migration.
 
 With Clerk configured, old password-login/registration endpoints are disabled
-and old Vanidial session cookies no longer authenticate console requests.
+and old VoiceDial session cookies no longer authenticate console requests.
 Without Clerk keys, the offline password flow remains available for tests.
 Do not store Clerk tokens in localStorage. The API verifies Clerk sessions on
 protected requests; UI middleware alone is not authorization.

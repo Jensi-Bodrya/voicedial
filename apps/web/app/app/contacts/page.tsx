@@ -327,7 +327,7 @@ export default function ContactsPage() {
             <h3>Upload a contact sheet</h3>
             <a
               className="text-link"
-              download="vanidial-contacts-template.csv"
+              download="voicedial-contacts-template.csv"
               href={`data:text/csv;charset=utf-8,${encodeURIComponent(TEMPLATE)}`}
             >
               Download template

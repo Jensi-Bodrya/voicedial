@@ -192,8 +192,8 @@ export type Message = {
   at: number;
 };
 
-const SEEN_KEY = 'vanidial-guide-seen';
-const CHAT_KEY = 'vanidial-assistant-chat';
+const SEEN_KEY = 'voicedial-guide-seen';
+const CHAT_KEY = 'voicedial-assistant-chat';
 // The chat, its FAQ and their answers load the first time the assistant opens.
 const AssistantChat = dynamic(() => import('./assistant-chat').then((m) => m.AssistantChat), {
   ssr: false,
@@ -321,11 +321,11 @@ export function AssistantWidget() {
   return (
     <div className={`assistant-dock ${open ? 'open' : ''}`}>
       {open && (
-        <section className="assistant-panel" role="dialog" aria-label="Vanidial assistant">
+        <section className="assistant-panel" role="dialog" aria-label="VoiceDial assistant">
           <header className="assistant-head">
             <BotAvatar />
             <div className="assistant-title">
-              <strong>Vanidial Assistant</strong>
+              <strong>VoiceDial Assistant</strong>
               <span>
                 <i className="assistant-online" aria-hidden="true" /> Instant answers, AI for the rest
               </span>
@@ -379,7 +379,7 @@ export function AssistantWidget() {
                 <>
                   <p className="assistant-intro">
                     {doneCount === 0
-                      ? 'Welcome to Vanidial. Five steps take you to your first live campaign.'
+                      ? 'Welcome to VoiceDial. Five steps take you to your first live campaign.'
                       : `${steps.length - doneCount} step${steps.length - doneCount === 1 ? '' : 's'} to your first campaign.`}
                   </p>
                   <div className="guide-bar" aria-hidden="true">

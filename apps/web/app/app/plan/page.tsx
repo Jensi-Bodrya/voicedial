@@ -259,7 +259,7 @@ export default function PlanPage() {
     setBuyError(null);
     setNumberNotice(null);
     try {
-      // Pool numbers are already owned by Vanidial and are claimed; others are bought from the provider.
+      // Pool numbers are already owned by VoiceDial and are claimed; others are bought from the provider.
       const result = await api<{ purchase: Purchase; message?: string }>(
         number.id ? '/api/v1/phone-numbers/claims' : '/api/v1/phone-numbers/purchases',
         {

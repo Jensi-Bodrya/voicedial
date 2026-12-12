@@ -4,7 +4,7 @@ export default function Page() {
   return (
     <MarketingPage
       title="Meet customers in the language they use."
-      intro="Vanidial preserves the original words, including code-mixed conversations, so reviewers can verify what the record says."
+      intro="VoiceDial preserves the original words, including code-mixed conversations, so reviewers can verify what the record says."
     >
       <ul className="plain-list">
         <li>

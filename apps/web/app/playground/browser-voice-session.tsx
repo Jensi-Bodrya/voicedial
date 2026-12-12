@@ -275,7 +275,7 @@ export function BrowserVoiceSession({
     onMessage(
       voicePath === 'livekit'
         ? 'Opening your live voice connection.'
-        : 'Requesting microphone access and connecting to Vanidial.',
+        : 'Requesting microphone access and connecting to VoiceDial.',
     );
     const playbackContext = window.AudioContext ? new AudioContext() : null;
     if (playbackContext) {

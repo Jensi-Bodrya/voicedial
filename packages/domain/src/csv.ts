@@ -405,7 +405,7 @@ export function validateImportRows(
       issues.push({
         row: n,
         code: 'unsupported_country',
-        message: 'Outside the countries Vanidial can call (US, Canada and India)',
+        message: 'Outside the countries VoiceDial can call (US, Canada and India)',
         value,
       });
       return;

@@ -1,6 +1,6 @@
 # Building voice agents that sound human
 
-This is the source of truth for how Vanidial agents are specified, prompted and tested. The spec templates (`packages/domain/src/prompt/spec-templates.ts`), the generator prompt (`generator.ts`) and the linter (`lint.ts`) follow it. Change this document when you change them.
+This is the source of truth for how VoiceDial agents are specified, prompted and tested. The spec templates (`packages/domain/src/prompt/spec-templates.ts`), the generator prompt (`generator.ts`) and the linter (`lint.ts`) follow it. Change this document when you change them.
 
 ## Decisions
 

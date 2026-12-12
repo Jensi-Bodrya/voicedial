@@ -8,7 +8,7 @@ import { crmFeeChargedNotice, type CrmUsage } from '@voice/contracts';
 import { api } from '../../lib/api';
 import { CRM_USAGE_CHANGED } from '../../lib/crm-usage';
 import { readCheckoutReturn, reconcileCheckout } from '../../lib/checkout';
-import { VanidialBrand } from '../components/brand';
+import { VoiceDialBrand } from '../components/brand';
 import { ThemeToggle } from '../components/theme-toggle';
 import { ConfirmProvider } from '../components/confirm-dialog';
 import { AssistantWidget } from './assistant-widget';
@@ -214,13 +214,13 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
     <div className="shell">
       <aside className="side">
         <div className="side-brand">
-          <VanidialBrand compact />
+          <VoiceDialBrand compact />
         </div>
         <nav className="side-nav" aria-label="Console navigation">
           <Navigation path={path} platformAdmin={platformAdmin} />
         </nav>
         <div className="account-card">
-          <strong>{me?.organisation?.name ?? 'Vanidial workspace'}</strong>
+          <strong>{me?.organisation?.name ?? 'VoiceDial workspace'}</strong>
           <span>{me?.email ?? 'Loading workspace…'}</span>
           {me?.role && <span>{String(me.role).toLowerCase().replace('_', ' ')}</span>}
         </div>
@@ -233,7 +233,7 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
               <Navigation path={path} platformAdmin={platformAdmin} />
             </nav>
           </details>
-          <span className="breadcrumb">Vanidial / {current}</span>
+          <span className="breadcrumb">VoiceDial / {current}</span>
           <ThemeToggle compact />
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && (
             <SignOutButton redirectUrl="/login">

@@ -174,7 +174,7 @@ export function VoiceOrb({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={`voice-stage ${compact ? 'voice-stage-compact' : ''}`}
-      aria-label="Animated Vanidial voice signal"
+      aria-label="Animated VoiceDial voice signal"
     >
       <canvas ref={canvasRef} aria-hidden="true" />
       {!compact && (

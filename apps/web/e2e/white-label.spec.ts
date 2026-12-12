@@ -37,7 +37,7 @@ test('settings use service labels', async ({ page }) => {
   await expect(page.getByText('Connection unavailable')).toBeVisible();
   await expect(page.locator('body')).not.toContainText(brands);
   expect(requests.join(' ')).not.toMatch(brands);
-  await page.screenshot({ path: '/tmp/vanidial-white-label-settings.png', fullPage: true });
+  await page.screenshot({ path: '/tmp/voicedial-white-label-settings.png', fullPage: true });
 });
 
 test('upstream integration failures show a neutral customer message', async ({ page }) => {
@@ -100,5 +100,5 @@ test('call activity hides raw supplier diagnostics', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Call activity' })).toBeVisible();
   await page.locator('.trace summary').click();
   await expect(page.locator('body')).not.toContainText(brands);
-  await expect(page.getByText('Vanidial voice')).toBeVisible();
+  await expect(page.getByText('VoiceDial voice')).toBeVisible();
 });

@@ -14,7 +14,7 @@ same 300 credits priced in dollars (see *Buying credits* below). The ways to get
 
 ## Why India is usually a request
 
-Plivo's India rules treat a platform like Vanidial as a reseller, which needs a
+Plivo's India rules treat a platform like VoiceDial as a reseller, which needs a
 [separate compliance application per customer](https://www.plivo.com/docs/numbers/rent-india-numbers),
 attached to that customer's subaccount. Searching works with the main account, but
 buying a number under the platform's own KYC for a customer is not allowed. The product

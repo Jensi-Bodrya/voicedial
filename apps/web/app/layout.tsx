@@ -11,7 +11,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'Vanidial | AI Voice Agents for Outbound Campaigns',
+  title: 'VoiceDial | AI Voice Agents for Outbound Campaigns',
   description: 'AI voice agents for cold calling, marketing outreach, and discovery campaigns across the US, Canada, and India.',
 };
 
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{const saved=localStorage.getItem('vanidial-theme');const theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme}catch{}",
+              "try{const saved=localStorage.getItem('voicedial-theme');const theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme}catch{}",
           }}
         />
       </head>
@@ -30,8 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
           <ClerkProvider
             localization={{
-              signIn: { start: { title: 'Sign in to Vanidial' } },
-              signUp: { start: { title: 'Create your Vanidial account' } },
+              signIn: { start: { title: 'Sign in to VoiceDial' } },
+              signUp: { start: { title: 'Create your VoiceDial account' } },
             }}
             signInUrl="/login"
             signUpUrl="/sign-up"

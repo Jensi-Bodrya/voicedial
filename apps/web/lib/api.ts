@@ -113,5 +113,5 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export const WORKSPACE_CHANGED = 'vanidial:workspace-changed';
+export const WORKSPACE_CHANGED = 'voicedial:workspace-changed';
 

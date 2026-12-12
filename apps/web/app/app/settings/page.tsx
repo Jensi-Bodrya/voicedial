@@ -95,7 +95,7 @@ export default function SettingsPage() {
             <span className="muted">{numbers.length}</span>
           </div>
           <p className="muted">
-            Vanidial provides your calling numbers: a +1 number for US and Canada contacts and a +91
+            VoiceDial provides your calling numbers: a +1 number for US and Canada contacts and a +91
             number for Indian contacts.
           </p>
           {numbers.map((number) => (

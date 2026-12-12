@@ -124,7 +124,7 @@ test('a refused purchase explains itself inside the number that was chosen', asy
   await expect(error).toContainText('declined this purchase');
   await expect(error).toBeInViewport();
   await expect(row.getByRole('button', { name: 'Use 300 credits' })).toBeEnabled();
-  await page.screenshot({ path: '/tmp/vanidial-number-refused.png' });
+  await page.screenshot({ path: '/tmp/voicedial-number-refused.png' });
 });
 
 test('too few credits explains why a number cannot be taken', async ({ page }) => {
@@ -261,7 +261,7 @@ test('an India workspace buys credits in rupees through Dodo checkout', async ({
   expect(reconcileBody).toEqual({ paymentId: 'pay_1' });
   await expect(page.getByText(/Paid, credits added/)).toBeVisible();
   expect(new URL(page.url()).search).toBe('');
-  await page.screenshot({ path: '/tmp/vanidial-buy-credits-inr.png', fullPage: true });
+  await page.screenshot({ path: '/tmp/voicedial-buy-credits-inr.png', fullPage: true });
 });
 
 test('a US workspace sees every price in dollars', async ({ page }) => {
@@ -282,7 +282,7 @@ test('a US workspace sees every price in dollars', async ({ page }) => {
   await page.getByLabel('Or enter credits (steps of 100)').fill('250');
   await expect(page.getByRole('button', { name: 'Buy credits', exact: true })).toBeDisabled();
   await expect(page.locator('body')).not.toContainText('₹');
-  await page.screenshot({ path: '/tmp/vanidial-buy-credits-usd.png', fullPage: true });
+  await page.screenshot({ path: '/tmp/voicedial-buy-credits-usd.png', fullPage: true });
 });
 
 test('workspace location in settings switches the billing currency', async ({ page }) => {
